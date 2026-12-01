@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="追蹤校務 Agent 的八階段流程、稽核與執行紀錄">
+<title>智慧校務｜Agent 治理指揮中心</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1517;--panel:#112022;--edge:#263b3b;--text:#e7eeeb;--mute:#a5b8b4;--mint:#88e5bf;--amber:#ffcf83;--red:#ffaaa7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#19312e,transparent 48%),var(--bg);color:var(--text);font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif}main{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:42px 0 56px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--edge);padding-bottom:22px}.brand{color:var(--mint);font-weight:750;letter-spacing:.12em}button,select{font:inherit;color:var(--text);background:#15292a;border:1px solid #4c6763;border-radius:8px;padding:8px 12px;cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:4px}.hero{padding:40px 0 26px}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.04em}p{margin:0;color:var(--mute)}.overview{padding:20px 24px;border:1px solid var(--edge);border-radius:14px;background:var(--panel);display:grid;gap:10px}.overview strong{font-size:1.35rem}progress{width:100%;height:10px;appearance:none;border:0;border-radius:10px;overflow:hidden;background:#273e3d}progress::-webkit-progress-bar{background:#273e3d}progress::-webkit-progress-value{background:var(--mint)}progress::-moz-progress-bar{background:var(--mint)}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;margin-top:28px}.section-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}h2{font-size:1.2rem;margin:0}.stages{display:grid;gap:8px}details,aside{border:1px solid var(--edge);background:var(--panel);border-radius:10px}details[open]{border-color:#52766c}summary{padding:12px;cursor:pointer;display:grid;grid-template-columns:85px minmax(0,1fr) auto;align-items:center;gap:8px}summary::-webkit-details-marker{display:none}summary::after{content:""}summary .num,time{font-family:ui-monospace,monospace;color:var(--mute);font-size:.8rem}.badge{font-size:.8rem;border-radius:20px;padding:2px 8px;background:#263735;white-space:nowrap}.passed{color:var(--mint)}.revision{color:var(--amber)}.error,.blocked{color:var(--red)}.detail{padding:0 12px 12px}aside{padding:15px;align-self:start}ol{padding:0;list-style:none;margin:10px 0 0;max-height:490px;overflow:auto}li{border-top:1px solid var(--edge);padding:9px 0;font-size:.9rem}time{display:block}.empty{color:var(--mute)}@media(max-width:740px){main{padding-top:22px}.grid{grid-template-columns:1fr}.hero{padding-top:28px}}@media(max-width:420px){summary{grid-template-columns:62px minmax(0,1fr) auto;font-size:.92rem}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">智慧校務治理</span><button id="reload" type="button">更新狀態</button></header>
+<section class="hero"><h1>Agent 治理指揮中心</h1><p>從公文剖析到行政草稿，追蹤合成案例的八個階段與稽核結果。</p></section>
+<section class="overview" aria-label="整體進度"><strong id="count" aria-live="polite">正在載入進度</strong><progress id="progress" max="8" value="0" aria-label="已完成階段"></progress><p id="notice" role="status"></p></section>
+<div class="grid">
+<section aria-labelledby="stages-title">
+<div class="section-top"><h2 id="stages-title">階段進度</h2><select id="filter" aria-label="依狀態篩選"><option value="all">所有狀態</option><option value="passed">已完成</option><option value="pending">待執行</option><option value="attention">待處理</option></select></div>
+<div id="stages" class="stages"></div>
+</section>
+<aside aria-labelledby="events-title"><h2 id="events-title">執行紀錄</h2><ol id="events"></ol></aside>
+</div>
+<noscript><p>請開啟 JavaScript 以載入儀表板。</p></noscript>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const labels = {pending:'待執行',passed:'已完成',revision:'待修訂',error:'待重試',blocked:'需人工處理'};
+const dates = new Intl.DateTimeFormat('zh-TW',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Taipei'});
+let snapshot;
+function element(tag, value, style) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  if (style) node.className = style;
+  return node;
+}
+function hourLabel(hour) {
+  return 'Hour ' + String(hour).padStart(2,'0');
+}
+function renderStages() {
+  if (!snapshot) return;
+  const filter = get('filter').value;
+  const visible = snapshot.stages.filter(stage => filter === 'all' || stage.status === filter ||
+    (filter === 'attention' && ['revision','error','blocked'].includes(stage.status)));
+  get('stages').replaceChildren(...visible.map(stage => {
+    const row = element('details','');
+    const summary = element('summary','');
+    summary.append(element('span',hourLabel(stage.hour),'num'),element('strong',stage.title),
+      element('span',labels[stage.status] || stage.status,'badge ' + stage.status));
+    row.append(summary,element('p','執行次數 ' + stage.attempts,'detail'));
+    return row;
+  }));
+  if (!visible.length) get('stages').append(element('p','沒有符合此篩選條件的階段。','empty'));
+}
+async function refresh() {
+  get('reload').disabled = true;
+  try {
+    const response = await fetch('./pipeline_state.json',{cache:'no-store'});
+    if (!response.ok) throw new Error('Snapshot unavailable');
+    snapshot = await response.json();
+    const done = snapshot.stages.filter(stage => stage.status === 'passed').length;
+    get('count').textContent = done + ' / ' + snapshot.stages.length + ' 階段完成';
+    get('progress').max = snapshot.stages.length;
+    get('progress').value = done;
+    get('notice').textContent = snapshot.completed_at ?
+      '流程已於 ' + dates.format(new Date(snapshot.completed_at)) + ' 結案，等待人工簽核。' :
+      '每小時排程一次。時間以臺北時間顯示。';
+    renderStages();
+    const events = snapshot.events.slice().reverse().map(event => {
+      const item = element('li','');
+      const time = element('time',dates.format(new Date(event.at)));
+      time.dateTime = event.at;
+      item.append(time,element('span',hourLabel(event.hour) + ' · ' + event.message));
+      return item;
+    });
+    get('events').replaceChildren(...(events.length ? events : [element('li','尚無執行紀錄。','empty')]));
+  } catch {
+    get('notice').textContent = '無法載入狀態，請稍後按「更新狀態」重試。';
+    if (!snapshot) get('count').textContent = '暫時無法取得進度';
+  } finally {
+    get('reload').disabled = false;
+  }
+}
+get('filter').addEventListener('change',renderStages);
+get('reload').addEventListener('click',refresh);
+refresh();
+</script>
+</body>
+</html>

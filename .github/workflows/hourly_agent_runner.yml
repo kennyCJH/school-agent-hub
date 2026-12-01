@@ -1,0 +1,85 @@
+name: 校務 Agent 與儀表板
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 選擇推進、重新開始或只部署
+        type: choice
+        options: [advance, reset, publish]
+        default: advance
+
+concurrency:
+  group: school-agent-hub
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    outputs:
+      pipeline_failed: ${{ steps.advance.outputs.failed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Advance or reset the pipeline
+        id: advance
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'publish')
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          RUN_MODE: ${{ inputs.mode }}
+        run: |
+          failed=false
+          if [[ "$RUN_MODE" == reset ]]; then
+            python scripts/run_step.py --reset || failed=true
+          elif [[ -n "$GEMINI_API_KEY" ]]; then
+            python -m pip install -r requirements.txt
+            python scripts/run_step.py || failed=true
+          else
+            echo "::error::Set GEMINI_API_KEY in repository Actions secrets."
+            failed=true
+          fi
+          if ! git diff --quiet -- data/pipeline_state.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- data/pipeline_state.json
+            git commit -m 'Update school agent pipeline state'
+            git push origin HEAD:main
+          fi
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+      - name: Prepare dashboard snapshot
+        run: python scripts/run_step.py --snapshot docs/pipeline_state.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: pages
+      - name: Report pipeline failure
+        if: needs.build.outputs.pipeline_failed == 'true'
+        run: exit 1

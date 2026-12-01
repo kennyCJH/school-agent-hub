@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "completed_at": null,
+  "stages": [
+    {
+      "hour": 1,
+      "title": "案件接收與任務配置",
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "hour": 2,
+      "title": "公文政策剖析",
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "hour": 3,
+      "title": "政策剖析稽核",
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "hour": 4,
+      "title": "晨間決策快報",
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "hour": 5,
+      "title": "快報稽核",
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "hour": 6,
+      "title": "簽呈與函稿起草",
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "hour": 7,
+      "title": "簽呈與函稿稽核",
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "hour": 8,
+      "title": "結案與人工簽核交接",
+      "status": "pending",
+      "attempts": 0
+    }
+  ],
+  "events": []
+}
