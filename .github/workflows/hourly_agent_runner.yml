@@ -80,13 +80,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No state changes to commit."
           else
-            STEP_INFO=$(python - <<'PY'
-import json
-with open("data/pipeline_state.json", encoding="utf-8") as f:
-    d = json.load(f)
-print(f"Cycle #{d['cycle_number']} | completed {d['metrics']['completed_hours']}/8 | avg {d['metrics']['avg_audit_score']}")
-PY
-)
+            STEP_INFO=$(python -c 'import json; d=json.load(open("data/pipeline_state.json", encoding="utf-8")); m=d["metrics"]; c=d["cycle_number"]; h=m["completed_hours"]; s=m["avg_audit_score"]; print(f"Cycle #{c} | {h}/8 | avg {s}")')
             git commit -m "chore(agent-hub): auto-advance governance pipeline ($STEP_INFO)"
             git pull --rebase origin main || true
             git push origin HEAD:main
