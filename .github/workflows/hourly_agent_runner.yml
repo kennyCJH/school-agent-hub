@@ -1,0 +1,93 @@
+name: Hourly School Agent Governance Runner
+
+on:
+  schedule:
+    # 每小時整點於 GitHub 雲端自動推進下一階段（Hour 01 ~ Hour 08 循環運作）
+    - cron: "0 * * * *"
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "指定執行階段 (1-8，留空則自動推進下一小時)"
+        required: false
+        default: ""
+      simulate:
+        description: "強制模擬模式（不消耗 Gemini API 額度）"
+        required: false
+        type: boolean
+        default: false
+      reset:
+        description: "重設管線至 Cycle #1 Hour 01"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: school-agent-hub-runner
+  cancel-in-progress: false
+
+jobs:
+  run-hourly-agent:
+    name: Advance Governance Pipeline Step
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Execute Multi-Agent Governance Step
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          INPUT_STEP: ${{ github.event.inputs.step }}
+          INPUT_SIMULATE: ${{ github.event.inputs.simulate }}
+          INPUT_RESET: ${{ github.event.inputs.reset }}
+        run: |
+          ARGS=""
+          if [ "$INPUT_RESET" = "true" ]; then
+            ARGS="--reset"
+          else
+            if [ -n "$INPUT_STEP" ]; then
+              ARGS="$ARGS --step $INPUT_STEP"
+            fi
+            if [ "$INPUT_SIMULATE" = "true" ]; then
+              ARGS="$ARGS --simulate"
+            fi
+          fi
+          echo "Running: python scripts/run_step.py $ARGS"
+          python scripts/run_step.py $ARGS
+
+      - name: Commit & Push Updated State to GitHub Cloud
+        run: |
+          git config user.name "school-agent-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/pipeline_state.json docs/pipeline_state.json
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+          else
+            STEP_INFO=$(python - <<'PY'
+import json
+with open("data/pipeline_state.json", encoding="utf-8") as f:
+    d = json.load(f)
+print(f"Cycle #{d['cycle_number']} | completed {d['metrics']['completed_hours']}/8 | avg {d['metrics']['avg_audit_score']}")
+PY
+)
+            git commit -m "chore(agent-hub): auto-advance governance pipeline ($STEP_INFO)"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi

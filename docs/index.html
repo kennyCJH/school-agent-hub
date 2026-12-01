@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧校務多 Agent 治理指揮中心 | School Agent Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080d1a;
+      --bg-elev: #0f172a;
+      --card: #131e35;
+      --card-hover: #192744;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --bg-elev: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(2, 132, 199, 0.45);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.1);
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.1);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.12), transparent 38%),
+        radial-gradient(circle at 90% 8%, rgba(167, 139, 250, 0.10), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+    }
+
+    .pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+    }
+
+    /* Banner */
+    .theme-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 20px;
+    }
+
+    .theme-banner .label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .theme-banner .title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .theme-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin: 8px 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      height: 7px;
+      width: 100%;
+      background: rgba(148, 163, 184, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #10b981);
+      transition: width 0.5s ease;
+    }
+
+    /* Agent Topology */
+    .section-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-title span.sub {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .topology-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .agent-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      position: relative;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .agent-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .agent-role {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .role-orch { background: var(--violet-soft); color: var(--violet); }
+    .role-maker { background: var(--accent-soft); color: var(--accent); }
+    .role-checker { background: var(--emerald-soft); color: var(--emerald); }
+
+    .agent-card h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .agent-card p { font-size: 0.77rem; color: var(--text-muted); line-height: 1.45; }
+    .agent-card code {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    /* Main Split Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    /* Timeline List */
+    .timeline-panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stage-item {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
+    }
+
+    .stage-item:hover {
+      background: var(--card-hover);
+      border-color: rgba(148, 163, 184, 0.32);
+    }
+
+    .stage-item.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 8px 20px rgba(14, 165, 233, 0.15);
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .stage-code {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .badge-pass { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-pending { background: rgba(148, 163, 184, 0.16); color: var(--text-muted); }
+    .badge-warn { background: var(--amber-soft); color: var(--amber); }
+    .badge-red { background: var(--rose-soft); color: var(--rose); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+
+    .stage-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stage-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Inspector Panel */
+    .inspector-panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      min-height: 620px;
+    }
+
+    .inspector-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .inspector-header h2 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .inspector-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Audit Panel inside Inspector */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 18px;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .score-ring-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      padding-right: 16px;
+      text-align: center;
+    }
+
+    .score-big {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--emerald);
+    }
+
+    .score-big.warn { color: var(--amber); }
+    .score-big.fail { color: var(--rose); }
+
+    .dim-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      justify-content: center;
+    }
+
+    .dim-row {
+      display: grid;
+      grid-template-columns: 128px 1fr 52px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .dim-track {
+      height: 8px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .dim-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #10b981);
+    }
+
+    .findings-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      grid-column: 1 / -1;
+    }
+
+    .finding-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.82rem;
+      margin-top: 7px;
+      color: var(--text);
+    }
+
+    /* Markdown Output Box */
+    .md-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      font-size: 0.9rem;
+    }
+
+    .md-box h3 {
+      font-size: 0.98rem;
+      color: var(--accent);
+      margin: 14px 0 8px;
+      font-weight: 700;
+    }
+
+    .md-box h3:first-child { margin-top: 0; }
+    .md-box p { margin: 6px 0; }
+    .md-box ul { margin: 6px 0 10px 20px; }
+    .md-box li { margin: 4px 0; }
+
+    .md-box table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.82rem;
+      display: block;
+      overflow-x: auto;
+    }
+
+    .md-box th, .md-box td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .md-box th {
+      background: rgba(56, 189, 248, 0.1);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .md-box code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.16);
+    }
+
+    .pending-box {
+      text-align: center;
+      padding: 46px 24px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .pending-box h3 { color: var(--text); margin-bottom: 8px; }
+
+    /* Bottom Panels: Logs & History */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .log-list {
+      max-height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .log-row {
+      display: grid;
+      grid-template-columns: 130px 66px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .log-time { color: var(--text-dim); font-size: 0.74rem; }
+    .log-actor { color: var(--accent); font-weight: 600; font-size: 0.74rem; }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 10px;
+    }
+
+    .history-table th, .history-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .history-table th { color: var(--text-muted); font-weight: 600; }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topology-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-grid { grid-template-columns: 1fr; }
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .topology-grid { grid-template-columns: 1fr; }
+      .audit-grid { grid-template-columns: 1fr; }
+      .score-ring-box { border-right: none; border-bottom: 1px solid var(--border); padding: 0 0 14px; }
+      .log-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🏛️</div>
+        <div>
+          <h1>智慧校務多 Agent 治理指揮中心</h1>
+          <p>School Agent Hub · GitHub Actions 每小時雲端排程 × Maker-Checker 閉環稽核</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill" id="modePill"><span class="dot"></span><span id="modeText">載入雲端狀態中...</span></span>
+        <button class="btn" id="refreshBtn" type="button">🔄 同步最新狀態</button>
+        <button class="btn" id="themeBtn" type="button">☀️ 切換外觀</button>
+        <a class="btn btn-primary" id="actionsLink" href="https://github.com/kennyCJH/school-agent-hub/actions/workflows/hourly_agent_runner.yml" target="_blank" rel="noopener">⚡ GitHub Actions 排程</a>
+      </div>
+    </header>
+
+    <!-- Active Cycle Banner -->
+    <section class="theme-banner">
+      <div>
+        <div class="label" id="cycleBadge">CYCLE #1 · AUTONOMOUS 8-HOUR PIPELINE</div>
+        <div class="title" id="cycleTheme">載入治理主題中...</div>
+      </div>
+      <div class="theme-meta">
+        <div>排程頻率：<span class="mono" id="cronText">0 * * * *</span>（每小時整點自動推進）</div>
+        <div>最後同步：<span class="mono" id="lastUpdated">--</span></div>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label"><span>管線推進進度</span><span class="mono" id="nextHourLabel">Next: H02</span></div>
+        <div class="kpi-value" id="kpiProgress">0 / 8</div>
+        <div class="kpi-sub" id="kpiCycleStatus">循環執行中</div>
+        <div class="progress-track"><div class="progress-fill" id="progressBar" style="width: 0%"></div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>五維度稽核均分</span><span class="badge badge-pass" id="kpiPassRate">100% 通過</span></div>
+        <div class="kpi-value" id="kpiAvgScore">--</div>
+        <div class="kpi-sub">由 Checker Auditor 獨立把關放行</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>紅線違規控管</span><span class="badge badge-pass" id="kpiRedlineBadge">零紅線</span></div>
+        <div class="kpi-value" id="kpiCritical">0 件</div>
+        <div class="kpi-sub">法規合規 × 個資去識別 × 採購門檻</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>本循環節省行政工時</span><span class="mono" id="kpiRuns">Runs: 0</span></div>
+        <div class="kpi-value" id="kpiHoursSaved">0.0 小時</div>
+        <div class="kpi-sub" id="kpiModelInfo">推論引擎：gemini-3.8-flash</div>
+      </div>
+    </section>
+
+    <!-- Agent Architecture Strip -->
+    <section>
+      <div class="section-title">
+        <span>多 Agent 閉環治理拓撲（Orchestrator + 3 Makers ⇄ Checker）</span>
+        <span class="sub">零本機常駐｜純 GitHub 雲端自動化運作</span>
+      </div>
+      <div class="topology-grid">
+        <div class="agent-card">
+          <span class="agent-role role-orch">ORCHESTRATOR</span>
+          <h3>Agent 00 總控指揮中樞</h3>
+          <p>統籌 8 小時排程、紅黃綠燈風險分級、跨處室調度與循環知識歸檔。</p>
+          <code class="mono">agents/agent_00_orchestrator.md</code>
+        </div>
+        <div class="agent-card">
+          <span class="agent-role role-maker">MAKER 01</span>
+          <h3>Agent 01 公文政策剖析員</h3>
+          <p>快篩教育局/部來文、拆解 KPI、檢視經常門/資本門與採購門檻。</p>
+          <code class="mono">agents/agent_01_doc_analyzer.md</code>
+        </div>
+        <div class="agent-card">
+          <span class="agent-role role-maker">MAKER 02</span>
+          <h3>Agent 02 晨間決策快報秘書</h3>
+          <p>產出 3 分鐘 BLUF 決策快報、方案 AB 比較與外部溝通風險備忘。</p>
+          <code class="mono">agents/agent_02_morning_brief.md</code>
+        </div>
+        <div class="agent-card">
+          <span class="agent-role role-maker">MAKER 03</span>
+          <h3>Agent 03 行政簽呈函稿起草員</h3>
+          <p>依《公文程式條例》撰寫簽呈與上行函稿，執行閉環精修對照。</p>
+          <code class="mono">agents/agent_03_official_draft.md</code>
+        </div>
+        <div class="agent-card">
+          <span class="agent-role role-checker">CHECKER GATE</span>
+          <h3>嚴格行政品質稽核官</h3>
+          <p>五維度百分制評核、紅線零容忍攔截，未達門檻自動退回精修。</p>
+          <code class="mono">agents/checker_auditor.md</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Stage Explorer -->
+    <section class="main-grid">
+      <aside class="timeline-panel">
+        <div class="section-title" style="margin-bottom: 12px;">
+          <span>8 小時治理管線（Hour 01 ~ 08）</span>
+          <span class="sub">點選檢視詳情</span>
+        </div>
+        <div class="stage-list" id="stageList"></div>
+      </aside>
+
+      <main class="inspector-panel" id="inspectorPanel">
+        <!-- Dynamically rendered -->
+      </main>
+    </section>
+
+    <!-- Bottom Console & Cycle History -->
+    <section class="bottom-grid">
+      <div class="panel">
+        <div class="section-title">
+          <span>雲端執行稽核日誌（Live Activity Console）</span>
+          <div class="filter-tabs" id="logFilters">
+            <button class="filter-btn active" data-level="ALL" type="button">全部</button>
+            <button class="filter-btn" data-level="PASS" type="button">PASS</button>
+            <button class="filter-btn" data-level="INFO" type="button">INFO</button>
+            <button class="filter-btn" data-level="WARN" type="button">WARN</button>
+          </div>
+        </div>
+        <div class="log-list" id="logList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title">
+          <span>歷史治理循環歸檔（Cycle History）</span>
+          <span class="sub">滿 8 小時自動滾動封存</span>
+        </div>
+        <div id="historyContainer"></div>
+      </div>
+    </section>
+
+    <footer>
+      智慧校務多 Agent 治理系統（School Agent Hub）· 全自動運行於 GitHub Actions &amp; GitHub Pages · Zero Local Daemon
+    </footer>
+  </div>
+
+  <script>
+    let pipelineState = null;
+    let selectedHour = 1;
+    let activeLogFilter = "ALL";
+
+    function inferGitHubRepo() {
+      const host = window.location.hostname;
+      const parts = window.location.pathname.split("/").filter(Boolean);
+      if (host.endsWith(".github.io") && parts.length >= 1) {
+        const owner = host.replace(".github.io", "");
+        const repo = parts[0];
+        return { owner, repo, url: `https://github.com/${owner}/${repo}` };
+      }
+      return null;
+    }
+
+    async function fetchPipelineState() {
+      const bust = `t=${Date.now()}`;
+      const candidates = [
+        `./pipeline_state.json?${bust}`,
+        `../data/pipeline_state.json?${bust}`,
+      ];
+      const gh = inferGitHubRepo();
+      if (gh) {
+        candidates.push(`https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/main/data/pipeline_state.json?${bust}`);
+      }
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (res.ok) return await res.json();
+        } catch (_) {
+          // try next candidate
+        }
+      }
+      throw new Error("無法載入 pipeline_state.json");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatInline(md) {
+      let s = escapeHtml(md);
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return s;
+    }
+
+    function renderMarkdown(md) {
+      if (!md) return "";
+      const lines = md.split(/\r?\n/);
+      let html = "";
+      let inList = false;
+      let inTable = false;
+      let tableRows = [];
+
+      const flushList = () => {
+        if (inList) { html += "</ul>"; inList = false; }
+      };
+
+      const flushTable = () => {
+        if (!inTable || tableRows.length === 0) return;
+        const header = tableRows[0];
+        const body = tableRows.slice(1).filter(r => !r.every(c => /^:?-{2,}:?$/.test(c.trim())));
+        html += "<table><thead><tr>" + header.map(c => `<th>${formatInline(c.trim())}</th>`).join("") + "</tr></thead><tbody>";
+        for (const row of body) {
+          html += "<tr>" + row.map(c => `<td>${formatInline(c.trim())}</td>`).join("") + "</tr>";
+        }
+        html += "</tbody></table>";
+        inTable = false;
+        tableRows = [];
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          flushList();
+          flushTable();
+          continue;
+        }
+        if (line.startsWith("|") && line.endsWith("|")) {
+          flushList();
+          inTable = true;
+          const cells = line.slice(1, -1).split("|");
+          tableRows.push(cells);
+          continue;
+        } else if (inTable) {
+          flushTable();
+        }
+
+        if (line.startsWith("### ")) {
+          flushList();
+          html += `<h3>${formatInline(line.slice(4))}</h3>`;
+        } else if (line.startsWith("## ")) {
+          flushList();
+          html += `<h3>${formatInline(line.slice(3))}</h3>`;
+        } else if (line.startsWith("- [ ] ")) {
+          if (!inList) { html += "<ul>"; inList = true; }
+          html += `<li>☐ ${formatInline(line.slice(6))}</li>`;
+        } else if (line.startsWith("- [x] ") || line.startsWith("- [X] ")) {
+          if (!inList) { html += "<ul>"; inList = true; }
+          html += `<li>☑ ${formatInline(line.slice(6))}</li>`;
+        } else if (line.startsWith("- ")) {
+          if (!inList) { html += "<ul>"; inList = true; }
+          html += `<li>${formatInline(line.slice(2))}</li>`;
+        } else {
+          flushList();
+          html += `<p>${formatInline(line)}</p>`;
+        }
+      }
+      flushList();
+      flushTable();
+      return html;
+    }
+
+    function modeLabel(mode) {
+      switch (mode) {
+        case "gemini-live": return "Gemini 3.8 Flash 即時推論";
+        case "simulation": return "雲端模擬演練模式（待設 API Key）";
+        case "simulation-fallback": return "API 降級模擬保護模式";
+        default: return "初始種子就緒（等待整點排程）";
+      }
+    }
+
+    function riskBadge(level) {
+      if (level === "red") return '<span class="badge badge-red">🔴 紅燈急件</span>';
+      if (level === "yellow") return '<span class="badge badge-warn">🟡 黃燈關注</span>';
+      return '<span class="badge badge-pass">🟢 綠燈常態</span>';
+    }
+
+    function statusBadge(stage) {
+      if (stage.status === "completed") {
+        const score = stage.checker_audit?.score ?? "--";
+        return `<span class="badge badge-pass">✓ PASS · ${score}</span>`;
+      }
+      if (stage.status === "needs_review") {
+        return `<span class="badge badge-warn">⚠ 需複核</span>`;
+      }
+      return `<span class="badge badge-pending">⏳ 待排程</span>`;
+    }
+
+    function renderKPIs(state) {
+      const m = state.metrics || {};
+      const meta = state.system_meta || {};
+
+      document.getElementById("modeText").textContent = modeLabel(meta.execution_mode);
+      document.getElementById("cycleBadge").textContent = `CYCLE #${state.cycle_number} · AUTONOMOUS 8-HOUR GOVERNANCE PIPELINE`;
+      document.getElementById("cycleTheme").textContent = state.cycle_theme || "智慧校務多 Agent 治理循環";
+      document.getElementById("cronText").textContent = meta.schedule_cron || "0 * * * *";
+      document.getElementById("lastUpdated").textContent = (state.last_updated || "--").replace("T", " ");
+
+      const done = m.completed_hours ?? 0;
+      const total = m.total_hours ?? 8;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("kpiProgress").textContent = `${done} / ${total}`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      const nextH = state.next_hour > 8 ? "Rollover → C" + (state.cycle_number + 1) : `Next: H0${state.next_hour}`;
+      document.getElementById("nextHourLabel").textContent = nextH;
+      document.getElementById("kpiCycleStatus").textContent = done >= total ? "本循環 8 階段全數閉環，下小時自動滾動新循環" : `已完成 ${pct}%，將於下個整點自動推進`;
+
+      document.getElementById("kpiAvgScore").textContent = m.avg_audit_score ? `${m.avg_audit_score} / 100` : "--";
+      document.getElementById("kpiPassRate").textContent = `${m.pass_rate ?? 100}% 通過`;
+
+      const crit = m.critical_findings ?? 0;
+      document.getElementById("kpiCritical").textContent = `${crit} 件`;
+      const redBadge = document.getElementById("kpiRedlineBadge");
+      redBadge.textContent = crit === 0 ? "零紅線" : `警訊 ${crit}`;
+      redBadge.className = crit === 0 ? "badge badge-pass" : "badge badge-red";
+
+      document.getElementById("kpiHoursSaved").textContent = `${m.estimated_hours_saved ?? 0} 小時`;
+      document.getElementById("kpiRuns").textContent = `Runs: ${m.total_runs ?? 0}`;
+      document.getElementById("kpiModelInfo").textContent = `推論引擎：${meta.default_model || "gemini-3.8-flash"}`;
+
+      const gh = inferGitHubRepo();
+      const link = document.getElementById("actionsLink");
+      if (gh) {
+        link.href = `${gh.url}/actions/workflows/hourly_agent_runner.yml`;
+      }
+    }
+
+    function renderStageList(state) {
+      const list = document.getElementById("stageList");
+      list.innerHTML = "";
+      for (const stage of state.stages) {
+        const el = document.createElement("div");
+        el.className = `stage-item ${stage.hour === selectedHour ? "active" : ""}`;
+        el.innerHTML = `
+          <div class="stage-top">
+            <span class="stage-code mono">${escapeHtml(stage.code)}</span>
+            ${statusBadge(stage)}
+          </div>
+          <div class="stage-title">${escapeHtml(stage.title)}</div>
+          <div class="stage-meta">
+            <span>${escapeHtml(stage.maker_agent)}</span>
+            <span>門檻 ≥ ${stage.gate_threshold}</span>
+          </div>
+        `;
+        el.addEventListener("click", () => {
+          selectedHour = stage.hour;
+          renderStageList(state);
+          renderInspector(stage);
+        });
+        list.appendChild(el);
+      }
+    }
+
+    function renderInspector(stage) {
+      const panel = document.getElementById("inspectorPanel");
+      const depts = (stage.department_scope || []).map(d => `<span class="chip">🏢 ${escapeHtml(d)}</span>`).join("");
+
+      let auditHtml = "";
+      if (stage.checker_audit) {
+        const a = stage.checker_audit;
+        const dims = a.dimensions || {};
+        const scoreCls = a.verdict === "PASS" ? "" : (a.verdict === "REVISE" ? "warn" : "fail");
+        const dimSpecs = [
+          { label: "法規與政策合規", val: dims.compliance ?? 0, max: 25 },
+          { label: "公文體例用語", val: dims.format ?? 0, max: 20 },
+          { label: "個資與資安紅線", val: dims.privacy_security ?? 0, max: 20 },
+          { label: "預算與時程可行", val: dims.budget_schedule ?? 0, max: 20 },
+          { label: "決策清晰執行度", val: dims.clarity ?? 0, max: 15 },
+        ];
+        const bars = dimSpecs.map(d => {
+          const pct = Math.min(100, Math.round((d.val / d.max) * 100));
+          return `
+            <div class="dim-row">
+              <span>${d.label}</span>
+              <div class="dim-track"><div class="dim-fill" style="width:${pct}%"></div></div>
+              <span class="mono" style="text-align:right">${d.val}/${d.max}</span>
+            </div>
+          `;
+        }).join("");
+
+        const findings = (a.findings || []).length
+          ? a.findings.map(f => {
+              const cls = f.severity === "CRITICAL" ? "badge-red" : (f.severity === "MAJOR" ? "badge-warn" : "badge-blue");
+              return `
+                <div class="finding-item">
+                  <span class="badge ${cls} mono">${escapeHtml(f.severity)}</span>
+                  <span><strong class="mono">${escapeHtml(f.id)}</strong>：${escapeHtml(f.detail)}</span>
+                </div>
+              `;
+            }).join("")
+          : `<div class="finding-item"><span class="badge badge-pass">CLEAN</span><span>本階段無任何缺失，五維度合規達標。</span></div>`;
+
+        auditHtml = `
+          <div class="audit-grid">
+            <div class="score-ring-box">
+              <div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">CHECKER 閉環評分</div>
+              <div class="score-big ${scoreCls}">${a.score}</div>
+              <div style="margin-top:6px;">
+                <span class="badge ${a.verdict === "PASS" ? "badge-pass" : "badge-warn"}">${escapeHtml(a.verdict)}（門檻 ${stage.gate_threshold}）</span>
+              </div>
+              <div style="font-size:0.74rem;color:var(--text-dim);margin-top:8px;" class="mono">${escapeHtml(stage.model_used || "")}</div>
+            </div>
+            <div class="dim-bars">${bars}</div>
+            <div class="findings-box">
+              <div style="font-size:0.82rem;font-weight:700;color:var(--emerald);">🛡️ 稽核官簽註：${escapeHtml(a.auditor_note || "")}</div>
+              ${findings}
+            </div>
+          </div>
+        `;
+      }
+
+      let bodyHtml = "";
+      if (stage.status === "pending") {
+        bodyHtml = `
+          <div class="pending-box">
+            <h3>⏳ ${escapeHtml(stage.code)} 尚未抵達排程時間</h3>
+            <p>本階段將於 GitHub Actions 下次每小時整點自動執行，或您可前往 GitHub Actions 分頁點擊 <strong>Run workflow</strong> 手動立即推進。</p>
+            <p style="margin-top:12px;" class="mono">Maker: ${escapeHtml(stage.maker_file)} ｜ Checker: ${escapeHtml(stage.checker_file)}</p>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          ${auditHtml}
+          <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:0.92rem;">📄 Maker 產出交付報告</strong>
+            <span class="mono" style="font-size:0.76rem;color:var(--text-dim);">執行於 ${(stage.executed_at || "").replace("T", " ")} · ${stage.duration_ms || 0} ms</span>
+          </div>
+          <div class="md-box">${renderMarkdown(stage.maker_output)}</div>
+        `;
+      }
+
+      panel.innerHTML = `
+        <div class="inspector-header">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-blue mono">${escapeHtml(stage.code)}</span>
+              ${riskBadge(stage.risk_level)}
+              ${statusBadge(stage)}
+            </div>
+            <h2>${escapeHtml(stage.title)}</h2>
+            <p>${escapeHtml(stage.maker_summary || stage.subtitle)}</p>
+            <div class="chip-row">
+              <span class="chip">🤖 ${escapeHtml(stage.maker_agent)}</span>
+              <span class="chip">🛡️ ${escapeHtml(stage.checker_agent)}</span>
+              ${depts}
+            </div>
+          </div>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    function renderLogs(state) {
+      const container = document.getElementById("logList");
+      const logs = (state.activity_logs || []).filter(l => activeLogFilter === "ALL" || l.level === activeLogFilter);
+      if (!logs.length) {
+        container.innerHTML = `<div style="color:var(--text-dim);font-size:0.84rem;padding:12px;">暫無符合篩選條件的執行日誌。</div>`;
+        return;
+      }
+      container.innerHTML = logs.map(l => {
+        const cls = l.level === "PASS" ? "badge-pass" : (l.level === "WARN" ? "badge-warn" : "badge-blue");
+        const timeStr = (l.timestamp || "").replace("T", " ").slice(5, 19);
+        return `
+          <div class="log-row">
+            <div>
+              <div class="log-time mono">${escapeHtml(timeStr)}</div>
+              <div class="log-actor mono">${escapeHtml(l.actor)}</div>
+            </div>
+            <div><span class="badge ${cls} mono">${escapeHtml(l.level)}</span></div>
+            <div>${escapeHtml(l.message)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHistory(state) {
+      const el = document.getElementById("historyContainer");
+      const hist = state.cycle_history || [];
+      if (!hist.length) {
+        el.innerHTML = `
+          <div style="padding:26px 14px;text-align:center;color:var(--text-muted);font-size:0.84rem;border:1px dashed var(--border);border-radius:12px;margin-top:10px;">
+            目前正執行 <strong>Cycle #${state.cycle_number}</strong>。<br />
+            完成 Hour 01 ~ Hour 08 全數閉環後，系統將自動封存績效摘要於此，並滾動進入下一校務治理主題。
+          </div>
+        `;
+        return;
+      }
+      el.innerHTML = `
+        <table class="history-table">
+          <thead>
+            <tr><th>循環</th><th>治理主題</th><th>均分</th><th>節省工時</th></tr>
+          </thead>
+          <tbody>
+            ${hist.map(h => `
+              <tr>
+                <td class="mono"><strong>#${h.cycle_number}</strong></td>
+                <td>${escapeHtml(h.theme)}</td>
+                <td><span class="badge badge-pass mono">${h.avg_audit_score}</span></td>
+                <td class="mono">${h.estimated_hours_saved} h</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function loadAndRender(keepSelection = false) {
+      try {
+        pipelineState = await fetchPipelineState();
+        if (!keepSelection) {
+          const completed = pipelineState.stages.filter(s => s.status === "completed");
+          selectedHour = completed.length ? completed[completed.length - 1].hour : 1;
+        }
+        renderKPIs(pipelineState);
+        renderStageList(pipelineState);
+        const currentStage = pipelineState.stages.find(s => s.hour === selectedHour) || pipelineState.stages[0];
+        renderInspector(currentStage);
+        renderLogs(pipelineState);
+        renderHistory(pipelineState);
+      } catch (err) {
+        document.getElementById("inspectorPanel").innerHTML = `
+          <div class="pending-box">
+            <h3>⚠️ 狀態資料載入失敗</h3>
+            <p>${escapeHtml(err.message)}</p>
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", () => loadAndRender(true));
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      document.getElementById("themeBtn").textContent = document.body.classList.contains("light") ? "🌙 深色模式" : "☀️ 切換外觀";
+    });
+
+    document.getElementById("logFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeLogFilter = btn.dataset.level;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+      if (pipelineState) renderLogs(pipelineState);
+    });
+
+    loadAndRender(false);
+    setInterval(() => loadAndRender(true), 60000);
+  </script>
+</body>
+</html>
