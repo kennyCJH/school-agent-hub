@@ -9,19 +9,19 @@
     "timezone": "Asia/Taipei",
     "execution_mode": "simulation"
   },
-  "cycle_number": 2,
-  "cycle_theme": "雙語教學深耕計畫經費核銷 × 校園防災演練跨處室統合",
-  "status": "cycle_completed",
-  "next_hour": 9,
-  "last_updated": "2026-12-08T10:53:53+08:00",
+  "cycle_number": 3,
+  "cycle_theme": "特教融合支持系統升級 × 班班有冷氣智慧節能補助案",
+  "status": "active",
+  "next_hour": 2,
+  "last_updated": "2026-12-08T21:54:56+08:00",
   "metrics": {
-    "total_runs": 16,
-    "completed_hours": 8,
+    "total_runs": 17,
+    "completed_hours": 1,
     "total_hours": 8,
-    "avg_audit_score": 94.0,
+    "avg_audit_score": 92.0,
     "pass_rate": 100.0,
     "critical_findings": 0,
-    "estimated_hours_saved": 15.5
+    "estimated_hours_saved": 1.8
   },
   "stages": [
     {
@@ -44,12 +44,12 @@
       ],
       "risk_level": "red",
       "status": "completed",
-      "executed_at": "2026-12-05T23:10:12+08:00",
+      "executed_at": "2026-12-08T21:54:56+08:00",
       "execution_mode": "simulation",
       "model_used": "simulation-engine",
       "duration_ms": 120,
-      "maker_summary": "Cycle #2 完成 3 件重點公文快篩（2 紅燈、1 黃燈），建立校內 4 日緩衝控管並分派教務/學務/總務處。",
-      "maker_output": "### 1. 公文重點快篩表（Cycle #2｜雙語教學深耕計畫經費核銷 × 校園防災演練跨處室統合）\n\n| 案號/議題 | 來文機關 | 風險燈號 | 官方截止日 | 校內緩衝日 | 主責 / 協辦處室 |\n|---|---|---|---|---|---|\n| 案一：數位學習精進方案與載具維運經費案 | 教育局資訊教育科 | 🔴 紅燈 | T+5 工作天 | T+2 工作天 | 教務處資訊組 / 總務處、會計室 |\n| 案二：校園無線網路資安弱點修補通報 | 教育網路中心 | 🔴 紅燈 | T+3 工作天 | T+1 工作天 | 教務處資訊組 / 總務處事務組 |\n| 案三：校園食安與自主衛生檢核月報 | 教育局體衛科 | 🟡 黃燈 | T+7 工作天 | T+4 工作天 | 學務處衛生組 / 營養師、總務處 |\n\n### 2. 必辦檢核清單\n- [ ] 盤點 AP 設備韌體版本並於 T+1 完成弱點修補回報。\n- [ ] 彙整載具使用率與教師研習時數，建立經常門/資本門預算明細。\n- [ ] 檢核食材登錄平臺上傳率達 100%，備妥抽檢佐證。\n\n### 3. 下一階段交接指令\n交辦 `agent_01_doc_analyzer` 於 Hour 02 拆解採購門檻、KPI 與跨處室衝擊。",
+      "maker_summary": "Cycle #3 完成 3 件重點公文快篩（2 紅燈、1 黃燈），建立校內 4 日緩衝控管並分派教務/學務/總務處。",
+      "maker_output": "### 1. 公文重點快篩表（Cycle #3｜特教融合支持系統升級 × 班班有冷氣智慧節能補助案）\n\n| 案號/議題 | 來文機關 | 風險燈號 | 官方截止日 | 校內緩衝日 | 主責 / 協辦處室 |\n|---|---|---|---|---|---|\n| 案一：數位學習精進方案與載具維運經費案 | 教育局資訊教育科 | 🔴 紅燈 | T+5 工作天 | T+2 工作天 | 教務處資訊組 / 總務處、會計室 |\n| 案二：校園無線網路資安弱點修補通報 | 教育網路中心 | 🔴 紅燈 | T+3 工作天 | T+1 工作天 | 教務處資訊組 / 總務處事務組 |\n| 案三：校園食安與自主衛生檢核月報 | 教育局體衛科 | 🟡 黃燈 | T+7 工作天 | T+4 工作天 | 學務處衛生組 / 營養師、總務處 |\n\n### 2. 必辦檢核清單\n- [ ] 盤點 AP 設備韌體版本並於 T+1 完成弱點修補回報。\n- [ ] 彙整載具使用率與教師研習時數，建立經常門/資本門預算明細。\n- [ ] 檢核食材登錄平臺上傳率達 100%，備妥抽檢佐證。\n\n### 3. 下一階段交接指令\n交辦 `agent_01_doc_analyzer` 於 Hour 02 拆解採購門檻、KPI 與跨處室衝擊。",
       "checker_audit": {
         "verdict": "PASS",
         "score": 92,
@@ -62,7 +62,7 @@
         },
         "findings": [
           {
-            "id": "AUD-H01-C2",
+            "id": "AUD-H01-C3",
             "severity": "MINOR",
             "detail": "建議 Hour 02 進一步明確標註採購法金額分級門檻與會計科目代碼。"
           }
@@ -89,32 +89,14 @@
         "學務處"
       ],
       "risk_level": "yellow",
-      "status": "completed",
-      "executed_at": "2026-12-06T06:35:21+08:00",
-      "execution_mode": "simulation",
-      "model_used": "simulation-engine",
-      "duration_ms": 120,
-      "maker_summary": "完成 2 項高優先政策深度條文剖析，釐清經常門/資本門劃分、小額與公開取得報價單門檻及 4 處室 KPI 介面。",
-      "maker_output": "### 1. 政策核心條文與 KPI 拆解（雙語教學深耕計畫經費核銷 × 校園防災演練跨處室統合）\n\n- **數位學習精進方案**：須達教師數位教學公開觀課率 ≥ 85%、平板載具週均使用率 ≥ 70%，並落實 MDM 集中納管。\n- **校園食安自主檢核**：落實三章一Q國產可溯源食材查驗，每日上午 10:00 前完成平臺登錄。\n\n### 2. 經費科目與採購門檻評估\n\n| 預算項目 | 經費屬性 | 預估金額（新臺幣） | 採購門檻判定 | 核銷佐證 |\n|---|---|---|---|---|\n| 教學載具保護殼與充電車維運 | 經常門 | 128,000 元 | 逾 15 萬元以下小額採購（訪價比價） | 驗收紀錄、照片、發票 |\n| 互動教學軟體授權續約 | 經常門 | 185,000 元 | 逾 15 萬元未達 150 萬元（公開取得報價單） | 招標公告、決標紀錄 |\n| 網路交換器資安升級模組 | 資本門 | 240,000 元 | 公開取得報價單（會辦總務處採購組） | 財產增加單、資安檢測表 |\n\n### 3. 待校長裁示風險點\n資本門設備須提前 14 日啟動招標規格審定，建議於 Hour 03 晨間快報列入今日首要拍板議案。",
-      "checker_audit": {
-        "verdict": "PASS",
-        "score": 94,
-        "dimensions": {
-          "compliance": 24,
-          "format": 19,
-          "privacy_security": 19,
-          "budget_schedule": 18,
-          "clarity": 14
-        },
-        "findings": [
-          {
-            "id": "AUD-H02-C2",
-            "severity": "MINOR",
-            "detail": "小額採購門檻符合現行 15 萬元標準，建議起草簽呈時一併載明財產登帳年限。"
-          }
-        ],
-        "auditor_note": "法規門檻與經費科目拆解嚴謹，跨處室介面清楚，准予進入 Hour 03 決策快報。"
-      }
+      "status": "pending",
+      "executed_at": null,
+      "execution_mode": null,
+      "model_used": null,
+      "duration_ms": null,
+      "maker_summary": "",
+      "maker_output": "",
+      "checker_audit": null
     },
     {
       "hour": 3,
@@ -136,32 +118,14 @@
         "輔導室"
       ],
       "risk_level": "yellow",
-      "status": "completed",
-      "executed_at": "2026-12-06T11:41:16+08:00",
-      "execution_mode": "simulation",
-      "model_used": "simulation-engine",
-      "duration_ms": 120,
-      "maker_summary": "產出 3 分鐘校長室 BLUF 晨間決策快報，列出 2 項待裁示方案 AB 對照、紅黃綠燈氣象台與對外溝通備忘。",
-      "maker_output": "### 1. 今日校務氣象台（30 秒總覽｜雙語教學深耕計畫經費核銷 × 校園防災演練跨處室統合）\n- **整體燈號**：🟡 黃燈可控（資安弱點修補進入 T+1 倒數，其餘進度正常）\n- **今日最重要單一決策**：核定互動軟體與網通設備採購採「方案 A：同步簽辦並保留 5 日驗收緩衝」。\n\n### 2. 校長室待裁示事項（Decision Queue）\n\n| 議題 | 方案 A（推薦・穩健合規） | 方案 B（積極創新） | 不作為風險 | 急迫度 |\n|---|---|---|---|---|\n| 數位學習載具與軟體招標 | 今日同步啟動規格書會簽與公開取得報價 | 併入下季全校統包採購 | 延誤新學期開學前驗收與核銷 | 🔴 紅燈 |\n| 校園 AP 韌體弱點修補 | 本週三晚間 19:00 離峰斷網批次更新 | 逐棟於課間分批更新 | 資安通報逾期遭教育局列管 | 🔴 紅燈 |\n\n### 3. 對外溝通與危機預警備忘\n- 資安更新前 24 小時透過校網與教師群組公告離峰維運時段。\n- 營養午餐月報佐證將於週四主管會報複核，主動與家長會食安委員同步抽檢成果。",
-      "checker_audit": {
-        "verdict": "PASS",
-        "score": 93,
-        "dimensions": {
-          "compliance": 23,
-          "format": 18,
-          "privacy_security": 19,
-          "budget_schedule": 18,
-          "clarity": 15
-        },
-        "findings": [
-          {
-            "id": "AUD-H03-C2",
-            "severity": "MINOR",
-            "detail": "BLUF 決策對照清晰，建議 Hour 04 簽呈補入離峰更新之異常復原（Rollback）機制。"
-          }
-        ],
-        "auditor_note": "快報精煉且決策選項具體可行，無隱私揭露疑慮，准予放行至 Hour 04 起草簽呈。"
-      }
+      "status": "pending",
+      "executed_at": null,
+      "execution_mode": null,
+      "model_used": null,
+      "duration_ms": null,
+      "maker_summary": "",
+      "maker_output": "",
+      "checker_audit": null
     },
     {
       "hour": 4,
@@ -182,37 +146,14 @@
         "校長室"
       ],
       "risk_level": "yellow",
-      "status": "completed",
-      "executed_at": "2026-12-06T20:52:01+08:00",
-      "execution_mode": "simulation",
-      "model_used": "simulation-engine",
-      "duration_ms": 120,
-      "maker_summary": "依《公文程式條例》完成校內簽呈與報請教育局備查函稿初稿，涵蓋會辦單位、經費科目與標準公文三段體例。",
-      "maker_output": "### 1. 公文詮釋資料（Metadata）\n- **文別**：簽（校內簽呈）＋ 函稿（對外上行文）\n- **速別**：速件 ｜ **密等**：普通\n- **承辦單位**：教務處資訊組 ｜ **會辦單位**：總務處、會計室、人事室\n- **附件**：115 學年度數位學習計畫經費明細表、資安弱點修補檢核表\n\n### 2. 校內簽呈（簽）初稿\n**主旨**：為辦理本校「115 學年度數位學習精進方案」載具維運、軟體授權採購暨校園網路資安強化案，擬請准予動支相關經費並啟動招標程序，簽請 鈞長核示。\n\n**說明**：\n一、依據教育局資訊教育科來文及本校校務發展計畫辦理。\n二、旨揭案經費合計新臺幣 553,000 元（經常門 313,000 元、資本門 240,000 元），由補助款及校務基金對應科目項下支應。\n三、為兼顧教學不中斷，校園無線網路 AP 韌體更新排定於本週三 19 時至 21 時離峰時段施作。\n\n**擬辦**：如奉核可，擬會請總務處辦理採購事宜、會計室辦理經費控留，並於完成後函報教育局備查。敬請 鈞長核示。\n\n### 3. 對外函稿（上行文）摘要\n**受文者**：縣市政府教育局\n**主旨**：檢陳本校「115 學年度數位學習精進方案」執行計畫暨經費明細表各 1 份，請 鑒核。",
-      "checker_audit": {
-        "verdict": "PASS",
-        "score": 89,
-        "dimensions": {
-          "compliance": 22,
-          "format": 18,
-          "privacy_security": 17,
-          "budget_schedule": 18,
-          "clarity": 14
-        },
-        "findings": [
-          {
-            "id": "AUD-H04-C2-1",
-            "severity": "MAJOR",
-            "detail": "初稿尚未載明 MDM 載具管理之《個人資料保護法》告知條款與資料留存期限，須於 Hour 05 閉環修訂補強。"
-          },
-          {
-            "id": "AUD-H04-C2-2",
-            "severity": "MINOR",
-            "detail": "建議於擬辦段補充量化預期效益 KPI（例如教師研習參與率、載具使用率目標值）。"
-          }
-        ],
-        "auditor_note": "公文體例與上行文用語正確，惟個資條款與 KPI 量化指標待補強，交由 Hour 05 執行閉環精修。"
-      }
+      "status": "pending",
+      "executed_at": null,
+      "execution_mode": null,
+      "model_used": null,
+      "duration_ms": null,
+      "maker_summary": "",
+      "maker_output": "",
+      "checker_audit": null
     },
     {
       "hour": 5,
@@ -233,32 +174,14 @@
         "會計室"
       ],
       "risk_level": "green",
-      "status": "completed",
-      "executed_at": "2026-12-07T05:04:10+08:00",
-      "execution_mode": "simulation",
-      "model_used": "simulation-engine",
-      "duration_ms": 120,
-      "maker_summary": "完成 Maker-Checker 閉環精修二稿，補強個資告知條款、資安 Rollback 預案與量化 KPI，並檢附完整修訂對照表。",
-      "maker_output": "### 1. 精修二稿補強條文\n- **說明四（個資與資安合規條款）**：本案載具 MDM 納管與教學平臺帳號管理，嚴格遵循《個人資料保護法》最小必要原則，採用去識別化校務代碼並落實帳號權限年度清查；無線網路韌體更新前完成組態備份，若異常於 15 分鐘內啟動回滾（Rollback）。\n- **說明五（預期效益量化 KPI）**：預計完成全校教師 6 小時 AI 與數位教學增能（參與率 ≥ 90%）、載具週均使用率達 75% 以上、資安弱點修補達成率 100%。\n\n### 2. 稽核意見回應與修訂對照表（Revision Diff Table）\n\n| 稽核編號 | 嚴重度 | 初稿缺口 | 精修二稿補強措施 | 閉環狀態 |\n|---|---|---|---|---|\n| AUD-H04-C2-1 | MAJOR | 缺個資法告知與資料留存條款 | 增訂說明四：明定去識別化、權限清查與 15 分鐘 Rollback | ✅ 已關閉 |\n| AUD-H04-C2-2 | MINOR | 缺量化 KPI 成效指標 | 增訂說明五：明定研習參與率 ≥ 90%、載具使用率 ≥ 75% | ✅ 已關閉 |",
-      "checker_audit": {
-        "verdict": "PASS",
-        "score": 96,
-        "dimensions": {
-          "compliance": 24,
-          "format": 19,
-          "privacy_security": 20,
-          "budget_schedule": 19,
-          "clarity": 14
-        },
-        "findings": [
-          {
-            "id": "AUD-H05-C2",
-            "severity": "MINOR",
-            "detail": "所有前輪 MAJOR/MINOR 缺失皆已完整關閉，條文嚴謹可交付跨處室調度。"
-          }
-        ],
-        "auditor_note": "閉環修訂完全達標（96/100 ≥ 90 門檻），個資資安防護滿分，准予放行至 Hour 06。"
-      }
+      "status": "pending",
+      "executed_at": null,
+      "execution_mode": null,
+      "model_used": null,
+      "duration_ms": null,
+      "maker_summary": "",
+      "maker_output": "",
+      "checker_audit": null
     },
     {
       "hour": 6,
@@ -281,32 +204,14 @@
         "會計室"
       ],
       "risk_level": "green",
-      "status": "completed",
-      "executed_at": "2026-12-07T10:58:59+08:00",
-      "execution_mode": "simulation",
-      "model_used": "simulation-engine",
-      "duration_ms": 120,
-      "maker_summary": "完成六大處室本週甘特里程碑排程與人力負載平衡，建立預算動支監控線與家長會/教師會同步溝通節點。",
-      "maker_output": "### 1. 本週跨處室里程碑排程表\n\n| 處室 / 單位 | 核心任務 | 預計完成日 | 負載燈號 | 協作介面 |\n|---|---|---|---|---|\n| 教務處資訊組 | AP 韌體修補、規格書定案、教師增能排課 | 本週三–週五 | 🟡 偏高（已調配助理支援） | 總務處、人事室 |\n| 總務處採購組 | 公開取得報價單上網公告、財產預登 | 本週四 | 🟢 正常 | 教務處、會計室 |\n| 學務處衛生組 | 食材登錄查核、營養午餐衛生月報彙整 | 本週四 | 🟢 正常 | 營養師、家長會 |\n| 輔導室 | 數位學習弱勢生載具借用關懷清冊（去識別化） | 本週五 | 🟢 正常 | 教務處 |\n| 人事室 / 會計室 | 研習公假核定、經費預算控留與科目複核 | 本週三 | 🟢 正常 | 全校各處室 |\n\n### 2. 危機應變預案與外部溝通節點\n- **資安應變**：網管人員留守離峰視窗，備妥舊版韌體映像檔。\n- **家長會同步**：週五下午寄發去識別化校務快訊，說明數位學習與食安查核成果。",
-      "checker_audit": {
-        "verdict": "PASS",
-        "score": 95,
-        "dimensions": {
-          "compliance": 24,
-          "format": 19,
-          "privacy_security": 19,
-          "budget_schedule": 19,
-          "clarity": 14
-        },
-        "findings": [
-          {
-            "id": "AUD-H06-C2",
-            "severity": "MINOR",
-            "detail": "資訊組負荷偏高已配置支援人力，建議 Hour 07 終審確認預算控留完成憑證。"
-          }
-        ],
-        "auditor_note": "跨處室資源調度均衡、風險預案完備，准予進入 Hour 07 全案合規總稽核。"
-      }
+      "status": "pending",
+      "executed_at": null,
+      "execution_mode": null,
+      "model_used": null,
+      "duration_ms": null,
+      "maker_summary": "",
+      "maker_output": "",
+      "checker_audit": null
     },
     {
       "hour": 7,
@@ -325,26 +230,14 @@
         "全校各處室"
       ],
       "risk_level": "green",
-      "status": "completed",
-      "executed_at": "2026-12-07T20:59:44+08:00",
-      "execution_mode": "simulation",
-      "model_used": "simulation-engine",
-      "duration_ms": 120,
-      "maker_summary": "完成全案五維度終審總稽核（97/100，Zero Critical），正式簽發校長室決行放行建議書。",
-      "maker_output": "### 1. 五維度全案總稽核評鑑總表\n\n| 稽核維度 | 滿分 | 終審得分 | 查核結論 |\n|---|---|---|---|\n| 法規與政策合規性 | 25 | 25 | 符合《公文程式條例》、《政府採購法》分級門檻與教育局核銷規定 |\n| 公文體例與專業用語 | 20 | 19 | 主旨/說明/擬辦三段完備，上行文用語精確零語病 |\n| 個資保護與資安紅線 | 20 | 20 | 全案去識別化、MDM 個資告知條款與 Rollback 預案到位 |\n| 經費預算與時程可行性 | 20 | 19 | 經常門/資本門劃分清楚，各急件皆具 1–4 日緩衝期 |\n| 決策清晰度與可執行性 | 15 | 14 | 權責處室、KPI 與方案對照明確，校長可直接拍板 |\n\n### 2. 紅線零容忍查驗紀錄（Zero Critical Verification）\n- Critical 違規數：**0 件**\n- 未關閉 Major 缺失：**0 件**\n\n### 3. 校長室最終簽核放行建議書\n本案經 Hour 01 至 Hour 06 多 Agent 協作與閉環精修，終審總分 **97 / 100**（超越 92 分終審門檻），**建議校長核章放行**。",
-      "checker_audit": {
-        "verdict": "PASS",
-        "score": 97,
-        "dimensions": {
-          "compliance": 25,
-          "format": 19,
-          "privacy_security": 20,
-          "budget_schedule": 19,
-          "clarity": 14
-        },
-        "findings": [],
-        "auditor_note": "全案零紅線違規且終審達 97 分，正式核發合規放行建議書，進入 Hour 08 日終歸檔。"
-      }
+      "status": "pending",
+      "executed_at": null,
+      "execution_mode": null,
+      "model_used": null,
+      "duration_ms": null,
+      "maker_summary": "",
+      "maker_output": "",
+      "checker_audit": null
     },
     {
       "hour": 8,
@@ -363,29 +256,41 @@
         "校務資料倉儲"
       ],
       "risk_level": "green",
-      "status": "completed",
-      "executed_at": "2026-12-08T10:53:53+08:00",
-      "execution_mode": "simulation",
-      "model_used": "simulation-engine",
-      "duration_ms": 120,
-      "maker_summary": "Cycle #2 八小時治理閉環圓滿結案！完成 KPI 結算、校務知識庫封存與 Cycle #3 排程預備。",
-      "maker_output": "### 1. 本日治理績效 KPI 總結（Cycle #2）\n- **完成階段**：Hour 01 ~ Hour 08（8 / 8 階段 100% 閉環）\n- **Maker-Checker 放行率**：100%（零紅線違規）\n- **預估節省校務行政工時**：約 15.5 人時／循環\n\n### 2. 結構化校務知識庫歸檔索引\n- `KB-DOC-115-01`：數位學習精進方案經費科目與採購門檻檢核範本\n- `KB-SEC-115-02`：校園無線網路離峰韌體修補與 15 分鐘 Rollback SOP\n- `KB-MEMO-115-03`：含個資告知條款之校內簽呈與報局函稿標準模板\n\n### 3. 下一輪循環（Cycle #3）待辦預備\n系統已就緒，下次 GitHub Actions 每小時排程將自動歸檔本循環並啟動下一校務治理主題循環。",
-      "checker_audit": {
-        "verdict": "PASS",
-        "score": 96,
-        "dimensions": {
-          "compliance": 24,
-          "format": 19,
-          "privacy_security": 20,
-          "budget_schedule": 19,
-          "clarity": 14
-        },
-        "findings": [],
-        "auditor_note": "知識封存與下輪交接清單完整無誤，Cycle 圓滿結案並准予自動滾動下一循環。"
-      }
+      "status": "pending",
+      "executed_at": null,
+      "execution_mode": null,
+      "model_used": null,
+      "duration_ms": null,
+      "maker_summary": "",
+      "maker_output": "",
+      "checker_audit": null
     }
   ],
   "activity_logs": [
+    {
+      "timestamp": "2026-12-08T21:54:56+08:00",
+      "cycle": 3,
+      "hour": 1,
+      "actor": "checker_auditor",
+      "level": "PASS",
+      "message": "[Hour 01] 閉環稽核完成：PASS（92/100，門檻 85）— 公文急件判讀精準且時程緩衝合理，准予放行至 Hour 02。"
+    },
+    {
+      "timestamp": "2026-12-08T21:54:56+08:00",
+      "cycle": 3,
+      "hour": 1,
+      "actor": "agent_01_doc_analyzer",
+      "level": "INFO",
+      "message": "[Hour 01] 開始執行「晨間公文收發與政策掃描」（模式：Simulation）。"
+    },
+    {
+      "timestamp": "2026-12-08T21:54:56+08:00",
+      "cycle": 3,
+      "hour": 1,
+      "actor": "agent_00_orchestrator",
+      "level": "INFO",
+      "message": "[Cycle #3] 已歸檔 Cycle #2，啟動新一輪 8 小時治理循環：特教融合支持系統升級 × 班班有冷氣智慧節能補助案"
+    },
     {
       "timestamp": "2026-12-08T10:53:53+08:00",
       "cycle": 2,
@@ -660,6 +565,14 @@
     }
   ],
   "cycle_history": [
+    {
+      "cycle_number": 2,
+      "theme": "雙語教學深耕計畫經費核銷 × 校園防災演練跨處室統合",
+      "completed_at": "2026-12-08T21:54:56+08:00",
+      "avg_audit_score": 94.0,
+      "pass_rate": 100.0,
+      "estimated_hours_saved": 15.5
+    },
     {
       "cycle_number": 1,
       "theme": "115 學年度數位學習精進方案 × 校園食安資安聯合治理",
